@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuestra cueva</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--negro:#0e0b0d;--carbon:#1b1519;--linea:#3a2d34;--rosa:#f6b3cc;--rosa2:#ff7fae;--tinta:#f7eef2;--suave:#c4b3bc;--osc:#1a0f15}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--negro);color:var(--tinta);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,5vw,48px)}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:64px 0}
+.rosa{background:var(--rosa);color:var(--osc)}
+.lead{max-width:62ch;margin:10px 0 28px;color:var(--suave)}.rosa .lead{color:#5a3445}
+input,textarea,select,button{font:inherit;font-size:16px}
+input,textarea,select{width:100%;background:var(--carbon);color:var(--tinta);border:1px solid var(--linea);border-radius:12px;padding:11px 13px}
+.rosa input,.rosa textarea,.rosa select{background:#fff3f7;color:var(--osc);border-color:#e58fb0}
+textarea{min-height:84px;resize:vertical}
+label{display:grid;gap:6px;font-size:14px;font-weight:500}
+button{min-height:44px;border-radius:999px;border:0;padding:0 20px;cursor:pointer;font-weight:700;background:var(--rosa2);color:var(--osc)}
+.rosa button{background:var(--osc);color:var(--rosa)}
+button.sec{background:transparent;color:inherit;border:1px solid currentColor}
+:focus-visible{outline:3px solid var(--rosa2);outline-offset:2px}
+.vacio{opacity:.75;font-style:italic}
+.muestra{font-size:13px;opacity:.7}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#login{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px;background:radial-gradient(120% 90% at 50% 30%,#3b1a2a 0%,var(--negro) 65%)}
+#login[hidden]{display:none}
+#login form{width:min(420px,100%);display:grid;gap:14px;text-align:center}
+#login h1{font-size:52px;color:var(--rosa)}
+#login p{color:var(--suave);margin:0}
+#login-msg{min-height:1.5em;color:var(--rosa2)}
+</style>
+<div id="login"><form id="f-login">
+  <h1>Nuestra cueva</h1>
+  <p id="login-t">Solo para el Oso y la Koala</p>
+  <input id="login-clave" type="password" autocomplete="current-password" placeholder="Clave de la cueva" required>
+  <input id="login-clave2" type="password" autocomplete="new-password" placeholder="Repite la clave" hidden>
+  <button type="submit" id="login-btn">Entrar</button>
+  <div id="login-msg" role="status"></div>
+</form></div>
+
+<style>
+.hero{padding:28px 0 40px;background:radial-gradient(120% 90% at 70% 40%,#3b1a2a 0%,var(--negro) 62%)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:center}
+@media(max-width:820px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(44px,7vw,76px);color:var(--rosa)}
+.hero h1 i{color:var(--tinta)}
+.hero p{color:var(--suave);max-width:46ch}
+.dias{font-family:"Cormorant Garamond",serif;font-size:28px;color:var(--tinta);margin:18px 0}
+.dias b{color:var(--rosa2);font-size:44px}
+.yo{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.yo button{background:var(--carbon);color:var(--tinta);border:1px solid var(--linea)}
+.yo button[aria-pressed=true]{background:var(--rosa);color:var(--osc);border-color:var(--rosa)}
+#yo-aviso{font-size:14px;color:var(--suave);margin-top:8px}
+#estado{background:var(--rosa2);color:var(--osc);padding:10px 16px;border-radius:12px;font-weight:500;margin-top:16px}
+#estado:empty{display:none}
+.ilus svg{width:100%;height:auto;display:block}
+nav.scroll{display:flex;gap:8px;padding:14px 0;overflow-x:auto;white-space:nowrap}
+nav.scroll a{flex:none;color:var(--tinta);text-decoration:none;border:1px solid var(--linea);border-radius:999px;padding:8px 16px;font-size:14px}
+nav.scroll a:hover{border-color:var(--rosa);color:var(--rosa)}
+@media(min-width:900px){.navbar{position:sticky;top:0;z-index:5;background:rgba(14,11,13,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--linea)}}
+@keyframes flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.cor{animation:flota 4s ease-in-out infinite}
+</style>
+<header class="hero">
+  <div class="w hgrid">
+    <div>
+      <h1>Nuestra cueva <i>de amor</i></h1>
+      <p>El rincón de Tomilee y Almendra: el Oso y la Koala. Aquí anotamos lo que duele, lo que nos hace bien y lo que no queremos olvidar, para cuidarnos mejor.</p>
+      <div class="dias" id="dias">Pongan la fecha en que empezaron, más abajo, y aquí aparecen sus días juntos.</div>
+      <div class="yo" role="group" aria-label="Quién está escribiendo">
+        <button type="button" data-yo="oso" aria-pressed="false">Soy Tomilee-Oso</button>
+        <button type="button" data-yo="koala" aria-pressed="false">Soy Almendra-Koala</button>
+      </div>
+      <div id="yo-aviso">Elige quién eres para poder escribir</div>
+      <div id="estado" role="status"></div>
+    </div>
+    <div class="ilus" aria-label="Ilustración de un oso negro abrazando a una koala dentro de una cueva rosada">
+      <svg viewBox="0 0 600 440" role="img">
+        <defs>
+          <radialGradient id="luz" cx="50%" cy="62%" r="55%"><stop offset="0" stop-color="#ffc2d8"/><stop offset=".55" stop-color="#f58fb6"/><stop offset="1" stop-color="#7a2c4e"/></radialGradient>
+          <linearGradient id="roca" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1d24"/><stop offset="1" stop-color="#120c10"/></linearGradient>
+        </defs>
+        <path d="M0 440V170C40 70 150 10 300 10s260 60 300 160v270z" fill="url(#roca)"/>
+        <path d="M80 440V250C95 140 190 70 300 70s205 70 220 180v190z" fill="url(#luz)"/>
+        <g fill="#ffe3ee" opacity=".85"><circle cx="150" cy="190" r="3"/><circle cx="440" cy="160" r="2.5"/><circle cx="470" cy="250" r="3"/><circle cx="130" cy="290" r="2"/><circle cx="370" cy="110" r="2"/><circle cx="220" cy="120" r="2.5"/></g>
+        <ellipse cx="300" cy="420" rx="230" ry="34" fill="#5c2140" opacity=".55"/>
+        <!-- oso -->
+        <g>
+          <ellipse cx="250" cy="330" rx="98" ry="96" fill="#1b1417"/>
+          <circle cx="250" cy="205" r="66" fill="#1b1417"/>
+          <circle cx="198" cy="150" r="22" fill="#1b1417"/><circle cx="198" cy="150" r="11" fill="#f39abb"/>
+          <circle cx="300" cy="150" r="22" fill="#1b1417"/><circle cx="300" cy="150" r="11" fill="#f39abb"/>
+          <ellipse cx="250" cy="228" rx="32" ry="24" fill="#3a2a31"/>
+          <ellipse cx="250" cy="216" rx="12" ry="8" fill="#0a0708"/>
+          <path d="M240 236q10 8 20 0" stroke="#0a0708" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M218 192q8-6 16 0M266 192q8-6 16 0" stroke="#f7eef2" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <ellipse cx="250" cy="340" rx="56" ry="60" fill="#2b2026"/>
+        </g>
+        <!-- koala -->
+        <g>
+          <ellipse cx="360" cy="320" rx="62" ry="70" fill="#a9a0aa"/>
+          <circle cx="368" cy="222" r="50" fill="#b9b1bb"/>
+          <circle cx="322" cy="190" r="30" fill="#b9b1bb"/><circle cx="322" cy="190" r="18" fill="#ffd0e0"/>
+          <circle cx="414" cy="190" r="30" fill="#b9b1bb"/><circle cx="414" cy="190" r="18" fill="#ffd0e0"/>
+          <ellipse cx="366" cy="236" rx="15" ry="19" fill="#1b1417"/>
+          <path d="M343 214q7-5 14 0M377 214q7-5 14 0" stroke="#1b1417" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <circle cx="340" cy="238" r="7" fill="#ff9cc0" opacity=".7"/><circle cx="394" cy="238" r="7" fill="#ff9cc0" opacity=".7"/>
+          <ellipse cx="360" cy="330" rx="34" ry="42" fill="#d9d2da"/>
+        </g>
+        <!-- abrazo -->
+        <path d="M300 300q60-30 112 10" stroke="#1b1417" stroke-width="30" fill="none" stroke-linecap="round"/>
+        <path d="M318 330q-30 10-60-4" stroke="#a9a0aa" stroke-width="24" fill="none" stroke-linecap="round"/>
+        <g class="cor" fill="#ff7fae">
+          <path d="M300 92c-8-14-30-8-26 8 3 12 26 24 26 24s23-12 26-24c4-16-18-22-26-8z"/>
+          <path d="M430 118c-5-9-19-5-17 5 2 8 17 15 17 15s15-7 17-15c2-10-12-14-17-5z" opacity=".8"/>
+          <path d="M170 128c-4-7-15-4-13 4 1 6 13 12 13 12s12-6 13-12c2-8-9-11-13-4z" opacity=".7"/>
+        </g>
+        <g font-family="DM Sans,sans-serif" font-size="17" font-weight="700" text-anchor="middle">
+          <rect x="190" y="392" width="120" height="30" rx="15" fill="#0e0b0d"/><text x="250" y="413" fill="#f6b3cc">Tomilee</text>
+          <rect x="305" y="392" width="120" height="30" rx="15" fill="#f6b3cc"/><text x="365" y="413" fill="#1a0f15">Almendra</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+<div class="navbar"><nav class="scroll w" aria-label="Secciones">
+  <a href="#nosotros">Nosotros</a><a href="#animo">Cómo estamos</a><a href="#peleas">Peleas y malestares</a><a href="#buenas">Cosas buenas</a><a href="#acuerdos">Acuerdos</a><a href="#fechas">Fechas importantes</a><a href="#reglas">Reglas de la cueva</a>
+</nav></div>
+
+<style>
+#nosotros{padding:48px 0 24px}
+.galeria{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:200px;gap:12px;margin-top:24px}
+.galeria img{width:100%;height:100%;object-fit:cover;border-radius:18px;display:block;border:1px solid var(--linea)}
+.galeria .g1{grid-column:span 2;grid-row:span 2}
+.galeria .alto{grid-row:span 2}
+.galeria .g1{object-position:50% 60%}
+.galeria .g6{grid-column:span 2;object-position:50% 45%}
+@media(max-width:800px){.galeria{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:160px}}
+.desde{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;color:var(--rosa)}
+</style>
+<section id="nosotros">
+  <div class="w">
+    <h2>Nosotros</h2>
+    <p class="desde">Juntos desde el 25 de junio de 2022</p>
+    <div class="galeria">
+      <img class="g1" src="WhatsApp_Image_2026-12-20_at_7_56_31_PM.jpeg" alt="Almendra y Tomilee mirándose al atardecer bajo un cielo con nubes" loading="lazy">
+      <img class="alto" src="WhatsApp_Image_2026-12-20_at_7_56_37_PM.jpeg" alt="Tomilee y Almendra abrazados en un parque, vestidos de blanco y beige" loading="lazy">
+      <img class="alto" src="WhatsApp_Image_2026-12-20_at_7_56_30_PM.jpeg" alt="Almendra y Tomilee mirándose en una fiesta con fondo rosado" loading="lazy">
+      <img class="alto" src="WhatsApp_Image_2026-12-20_at_7_56_38_PM.jpeg" alt="Selfie frente al espejo: Tomilee abraza a Almendra mientras ella se maquilla" loading="lazy">
+      <img class="alto" src="WhatsApp_Image_2026-12-20_at_7_55_51_PM.jpeg" alt="Foto impresa de Tomilee con lentes y Almendra sonriendo juntos" loading="lazy">
+      <img class="alto g6" src="WhatsApp_Image_2026-12-20_at_7_56_38_PM_1.jpeg" alt="Almendra se toma una selfie mientras Tomilee duerme con un antifaz de unicornio" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<style>
+.animo-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:700px){.animo-g{grid-template-columns:minmax(0,1fr)}}
+.tarjeta-an{background:var(--carbon);border:1px solid var(--linea);border-radius:22px;padding:22px}
+.tarjeta-an h3{font-size:28px;color:var(--rosa)}
+.tarjeta-an .est{font-size:22px;font-weight:700;margin:8px 0 4px}
+.tarjeta-an .nota{color:var(--suave)}
+.tarjeta-an small{color:var(--suave)}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 12px}
+.opts button{background:var(--carbon);color:var(--tinta);border:1px solid var(--linea);font-weight:500}
+.opts button[aria-pressed=true]{background:var(--rosa);color:var(--osc)}
+.fila{display:flex;gap:10px;flex-wrap:wrap}.fila input{flex:1 1 240px;width:auto}
+</style>
+<section id="animo">
+  <div class="w">
+    <h2>Cómo estamos hoy</h2>
+    <p class="lead">Un termómetro de cada uno. Antes de hablar de algo difícil, miren aquí: a veces el otro solo necesita espacio o un abrazo.</p>
+    <div class="animo-g" id="animo-g"></div>
+    <div class="opts" id="animo-opts" role="group" aria-label="Cómo me siento"></div>
+    <div class="fila"><input id="animo-nota" maxlength="200" placeholder="Algo que quieras que el otro sepa (opcional)"><button type="button" id="animo-btn">Compartir cómo estoy</button></div>
+  </div>
+</section>
+
+<style>
+.p-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:32px;align-items:start}
+@media(max-width:900px){.p-grid{grid-template-columns:minmax(0,1fr)}}
+form.caja{display:grid;gap:14px;background:var(--carbon);border:1px solid var(--linea);border-radius:22px;padding:22px}
+.rosa form.caja{background:#ffe2ec;border-color:#e58fb0}
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.intens{display:flex;gap:8px;flex-wrap:wrap}
+.intens label{display:flex;align-items:center;gap:6px;border:1px solid var(--linea);border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:500}
+.intens input{width:auto;accent-color:var(--rosa2)}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+.filtros button{background:transparent;color:var(--tinta);border:1px solid var(--linea);font-weight:500}
+.filtros button[aria-pressed=true]{background:var(--tinta);color:var(--negro)}
+.resumen{font-size:14px;color:var(--suave);margin-left:auto}
+.pelea{background:var(--carbon);border:1px solid var(--linea);border-radius:22px;padding:20px;margin-bottom:16px}
+.pelea header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px;color:var(--suave)}
+.pelea h3{font-size:28px;margin:10px 0 4px}
+.chip{border-radius:999px;padding:3px 12px;font-weight:700;font-size:13px}
+.e-abierta{background:var(--rosa2);color:var(--osc)}.e-hablando{background:#f7eef2;color:var(--osc)}.e-resuelta{background:#3a2d34;color:var(--rosa)}
+.int i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--linea);margin-right:3px}.int i.on{background:var(--rosa2)}
+.pelea dl{display:grid;gap:10px;margin:14px 0}
+.pelea dt{font-size:13px;color:var(--rosa);font-weight:700}
+.pelea dd{margin:0;white-space:pre-wrap}
+.lados{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+@media(max-width:600px){.lados,.dos{grid-template-columns:minmax(0,1fr)}}
+.lados textarea[readonly]{opacity:.8;border-style:dashed}
+.acc{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
+.acc select{width:auto}
+.del{background:transparent!important;color:var(--suave)!important;border:1px solid var(--linea)!important}
+.del[data-ok]{color:var(--rosa2)!important;border-color:var(--rosa2)!important}
+</style>
+<section id="peleas">
+  <div class="w">
+    <h2>Peleas y malestares</h2>
+    <p class="lead">No es para ganar ni para acumular pruebas: es para entender. Quien escribe cuenta qué pasó y cómo se sintió; el otro agrega su lado; al final escriben juntos el acuerdo.</p>
+    <div class="p-grid">
+      <form class="caja" id="f-pelea">
+        <label>¿Qué pasó? (un título corto)<input id="p-titulo" required maxlength="120" placeholder="Ej: discusión por llegar tarde"></label>
+        <div class="dos">
+          <label>Fecha<input id="p-fecha" type="date" required></label>
+          <div><span style="font-size:14px;font-weight:500">Qué tan fuerte fue</span><div class="intens" id="p-int"></div></div>
+        </div>
+        <label>Lo que pasó, con calma<textarea id="p-paso"></textarea></label>
+        <label>Cómo me sentí<textarea id="p-senti" placeholder="Me sentí… cuando…"></textarea></label>
+        <label>Lo que necesito del otro<textarea id="p-necesito"></textarea></label>
+        <label>Palabras que dolieron (para no repetirlas)<textarea id="p-palabras"></textarea></label>
+        <button type="submit">Guardar en la bitácora</button>
+      </form>
+      <div>
+        <div class="filtros" id="p-filtros"></div>
+        <div id="lista-peleas"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.muro{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:24px}
+.nota-b{background:#fff3f7;border-radius:18px;padding:18px;box-shadow:0 6px 0 #e58fb0;display:flex;flex-direction:column;gap:10px}
+.nota-b p{margin:0;font-family:"Cormorant Garamond",serif;font-size:22px;line-height:1.2;white-space:pre-wrap}
+.nota-b footer{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#7a4a5e;gap:8px}
+.nota-b .del{min-height:36px;padding:0 12px;color:#7a4a5e!important;border-color:#e58fb0!important}
+</style>
+<section id="buenas" class="rosa">
+  <div class="w">
+    <h2>Cosas buenas</h2>
+    <p class="lead">Un muro para lo lindo: lo que el otro hizo bien, un momento que quieren guardar, algo que agradecen. Léanlo después de una pelea.</p>
+    <form class="fila" id="f-buena"><input id="b-texto" required maxlength="300" placeholder="Hoy me gustó que…"><button type="submit">Pegar en el muro</button></form>
+    <div class="muro" id="lista-buenas"></div>
+  </div>
+</section>
+
+<style>
+.acu{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px}
+.acu li{display:flex;gap:14px;align-items:center;background:var(--carbon);border:1px solid var(--linea);border-radius:16px;padding:12px 16px}
+.acu input{width:24px;height:24px;flex:none;accent-color:var(--rosa2)}
+.acu span{flex:1}
+.acu small{color:var(--suave);display:block}
+.acu li.ok span{opacity:.7}
+.acu .del{min-height:36px;padding:0 12px}
+</style>
+<section id="acuerdos">
+  <div class="w">
+    <h2>Nuestros acuerdos</h2>
+    <p class="lead">Lo que decidimos después de hablar. Marquen el visto cuando lo estén cumpliendo de verdad; quítenlo si se les está olvidando.</p>
+    <form class="fila" id="f-acuerdo"><input id="a-texto" required maxlength="200" placeholder="Ej: si uno pide pausa, volvemos a hablar en 30 minutos"><button type="submit">Agregar acuerdo</button></form>
+    <ul class="acu" id="lista-acuerdos"></ul>
+  </div>
+</section>
+
+<style>
+.fe-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:32px;align-items:start}
+@media(max-width:900px){.fe-grid{grid-template-columns:minmax(0,1fr)}}
+.chk{display:flex;align-items:center;gap:10px}.chk input{width:22px;height:22px;accent-color:var(--osc)}
+.fechas{display:grid;gap:12px}
+.fe{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:16px;align-items:center;background:#fff3f7;border-radius:18px;padding:14px 18px}
+.fe .num{font-family:"Cormorant Garamond",serif;font-size:40px;line-height:1;text-align:center;color:var(--osc)}
+.fe .num small{display:block;font-family:"DM Sans";font-size:12px;color:#7a4a5e}
+.fe h3{font-size:24px}
+.fe p{margin:2px 0 0;font-size:14px;color:#7a4a5e}
+.fe.hoy{background:var(--osc);color:var(--rosa)}.fe.hoy .num,.fe.hoy p{color:var(--rosa)}
+.fe .del{min-height:36px;padding:0 12px;color:#7a4a5e!important;border-color:#e58fb0!important}
+@media(max-width:500px){.fe{grid-template-columns:72px minmax(0,1fr)}.fe .del{grid-column:1/-1;justify-self:start}}
+</style>
+<section id="fechas" class="rosa">
+  <div class="w">
+    <h2>Fechas importantes</h2>
+    <p class="lead">Aniversarios, cumpleaños, la primera cita, un viaje que viene. Las que se repiten cada año muestran cuánto falta para la próxima.</p>
+    <div class="fe-grid">
+      <div style="display:grid;gap:20px">
+        <form class="caja" id="f-fecha">
+          <label>Qué celebramos<input id="fe-titulo" required maxlength="100" placeholder="Ej: nuestro aniversario"></label>
+          <label>Fecha<input id="fe-fecha" type="date" required></label>
+          <label class="chk"><input id="fe-anual" type="checkbox" checked> Se repite cada año</label>
+          <button type="submit">Guardar fecha</button>
+        </form>
+        <form class="caja" id="f-config">
+          <label>Desde cuándo estamos juntos<input id="c-desde" type="date"></label>
+          <button type="submit">Guardar</button>
+        </form>
+      </div>
+      <div class="fechas" id="lista-fechas"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.reglas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px;padding:0;list-style:none;counter-reset:r}
+.reglas li{background:var(--carbon);border:1px solid var(--linea);border-radius:20px;padding:20px}
+.reglas b{display:block;font-family:"Cormorant Garamond",serif;font-size:24px;color:var(--rosa);margin-bottom:6px;font-weight:600}
+.pausa{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--rosa);color:var(--osc);border-radius:24px;padding:24px}
+@media(max-width:700px){.pausa{grid-template-columns:minmax(0,1fr)}}
+.pausa .palabra{font-family:"Cormorant Garamond",serif;font-size:clamp(36px,6vw,56px);line-height:1}
+footer.pie{padding:40px 0;text-align:center;color:var(--suave);font-size:14px;border-top:1px solid var(--linea)}
+</style>
+<section id="reglas">
+  <div class="w">
+    <h2>Reglas de la cueva</h2>
+    <p class="lead">Para pelear sin rompernos. Pueden cambiarlas juntos en sus acuerdos.</p>
+    <ul class="reglas">
+      <li><b>Hablo de mí</b>"Me sentí ignorada cuando…" en vez de "tú siempre…". Describe el momento, no a la persona.</li>
+      <li><b>Sin insultos ni apodos hirientes</b>Si se escapa uno, se anota abajo en la pelea, se pide perdón y no se repite.</li>
+      <li><b>La pausa se respeta</b>Si uno dice la palabra de pausa, paramos 20 a 30 minutos. Quien la pidió es quien retoma la conversación.</li>
+      <li><b>Un tema a la vez</b>No sacar peleas antiguas. Si algo sigue abierto, está en la bitácora y lo vemos en otro momento.</li>
+      <li><b>Primero escuchar</b>Antes de responder, repite lo que entendiste: "Lo que te dolió fue…". Después das tu lado.</li>
+      <li><b>No nos vamos a dormir sin un gesto</b>Aunque no esté resuelto: un abrazo de oso, una mano, un "te quiero igual".</li>
+    </ul>
+    <form class="pausa" id="f-pausa">
+      <div><div style="font-weight:700">Nuestra palabra de pausa</div><div class="palabra" id="pausa-ver">Aún no la eligen</div></div>
+      <div class="fila"><input id="c-pausa" maxlength="40" placeholder="Ej: eucalipto"><button type="submit">Guardar palabra</button></div>
+    </form>
+  </div>
+</section>
+<footer class="pie">Hecho para el Oso y la Koala · solo ustedes dos</footer>
+
+<script>window.CUEVA={url:"https://mvoiyzchyhshtnyyrtek.supabase.co",key:"sb_publishable_SfTGaejHBJnfSGOabkLwoQ_EHJ55Q7u"};</script>
+<script>
+{
+const NOM={oso:'Tomilee',koala:'Almendra'},AP={oso:'el Oso',koala:'la Koala'};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const hoyD=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const parse=s=>{const[y,m,d]=String(s||'').split('-').map(Number);return y&&m&&d?new Date(y,m-1,d):null};
+const fmt=s=>{const d=parse(s);return d?d.toLocaleDateString('es-CL',{day:'numeric',month:'long',year:'numeric'}):''};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const ESTADOS={abierta:'Abierta',hablando:'Conversando',resuelta:'Resuelta'};
+const ANIMOS=['Bien, contento/a','Sensible','Molesto/a','Necesito espacio','Necesito un abrazo','Cansado/a'];
+let yo=null;try{yo=localStorage.getItem('cueva-yo')}catch(e){}
+let db=null,filtro='todas',animoSel=null;
+const S={peleas:[],buenas:[],acuerdos:[],fechas:[],animo:{},config:{}};
+
+const aviso=t=>{$('#estado').textContent=t};
+function pintarYo(){
+  document.querySelectorAll('[data-yo]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.yo===yo)));
+  $('#yo-aviso').textContent=yo?`Escribiendo como ${NOM[yo]} (${AP[yo]})`:'Elige quién eres para poder escribir';
+}
+document.querySelectorAll('[data-yo]').forEach(b=>b.addEventListener('click',()=>{yo=b.dataset.yo;try{localStorage.setItem('cueva-yo',yo)}catch(e){}pintarYo();todo()}));
+const listo=()=>{if(!db){aviso('Primero entra con la clave de la cueva.');return false}if(!yo){aviso('Primero elige arriba si eres el Oso o la Koala.');$('.yo button').focus();return false}aviso('');return true};
+
+const pend={};
+function seguro(id,fn){const el=document.getElementById(id),a=document.activeElement;if(el&&a&&el.contains(a)&&a.matches('input,textarea,select')){pend[id]=fn;return}delete pend[id];fn()}
+document.addEventListener('focusout',()=>setTimeout(()=>{for(const id in pend)seguro(id,pend[id])},60));
+
+function borrarBtn(b,fn){if(b.dataset.ok){fn();return}b.dataset.ok='1';const t=b.textContent;b.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete b.dataset.ok;b.textContent=t},3500)}
+const err=e=>aviso('No se pudo guardar: '+(e&&e.message||e));
+
+/* ánimo */
+$('#animo-opts').innerHTML=ANIMOS.map(a=>`<button type="button" aria-pressed="false" data-a="${esc(a)}">${esc(a)}</button>`).join('');
+$('#animo-opts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;animoSel=b.dataset.a;$('#animo-opts').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
+$('#animo-btn').addEventListener('click',()=>{if(!listo())return;if(!animoSel){aviso('Elige primero cómo te sientes.');return}
+  db.doc('animo/'+yo).set({quien:yo,estado:animoSel,nota:$('#animo-nota').value.trim(),ts:Date.now()}).then(()=>{$('#animo-nota').value=''}).catch(err)});
+function rAnimo(){
+  $('#animo-g').innerHTML=['oso','koala'].map(q=>{const a=S.animo[q];
+    return `<div class="tarjeta-an"><h3>${AP[q][0].toUpperCase()+AP[q].slice(1)} · ${NOM[q]}</h3>${a?`<div class="est">${esc(a.estado)}</div>${a.nota?`<div class="nota">${esc(a.nota)}</div>`:''}<small>${esc(new Date(a.ts).toLocaleString('es-CL',{weekday:'long',hour:'2-digit',minute:'2-digit'}))}</small>`:'<p class="vacio">Todavía no comparte cómo está.</p>'}</div>`}).join('');
+}
+
+/* peleas */
+$('#p-int').innerHTML=[1,2,3,4,5].map(n=>`<label><input type="radio" name="pint" id="pint${n}" value="${n}" ${n===2?'checked':''}>${n}</label>`).join('');
+$('#p-fecha').value=iso(new Date());
+$('#p-filtros').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filtro=b.dataset.f;rPeleas()});
+$('#f-pelea').addEventListener('submit',e=>{e.preventDefault();if(!listo())return;const id=uid();
+  const o={id,autor:yo,titulo:$('#p-titulo').value.trim(),fecha:$('#p-fecha').value,intensidad:+(document.querySelector('[name=pint]:checked')?.value||2),
+    paso:$('#p-paso').value.trim(),senti:$('#p-senti').value.trim(),necesito:$('#p-necesito').value.trim(),palabras:$('#p-palabras').value.trim(),
+    estado:'abierta',respOso:'',respKoala:'',acuerdo:'',creado:Date.now()};
+  db.doc('peleas/'+id).set(o).then(()=>{e.target.reset();$('#p-fecha').value=iso(new Date());$('#pint2').checked=true}).catch(err)});
+function rPeleas(){
+  const n=k=>S.peleas.filter(p=>p.estado===k).length;
+  $('#p-filtros').innerHTML=[['todas','Todas'],['abierta','Abiertas'],['hablando','Conversando'],['resuelta','Resueltas']].map(([k,t])=>`<button type="button" data-f="${k}" aria-pressed="${filtro===k}">${t}</button>`).join('')+`<span class="resumen">${n('abierta')} abiertas · ${n('resuelta')} resueltas</span>`;
+  seguro('lista-peleas',()=>{
+    const L=S.peleas.filter(p=>filtro==='todas'||p.estado===filtro).sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha))||(b.creado||0)-(a.creado||0));
+    $('#lista-peleas').innerHTML=L.length?L.map(p=>{
+      const campos=[['Lo que pasó',p.paso],['Cómo se sintió',p.senti],['Lo que necesita',p.necesito],['Palabras que dolieron',p.palabras]].filter(x=>x[1]);
+      const lado=q=>`<label>El lado de ${AP[q]}<textarea data-f="${q==='oso'?'respOso':'respKoala'}" ${yo===q?'':'readonly'} placeholder="${yo===q?'Cómo lo viví yo, sin atacar':'Solo '+NOM[q]+' escribe aquí'}">${esc(q==='oso'?p.respOso:p.respKoala)}</textarea></label>`;
+      return `<article class="pelea" data-id="${esc(p.id)}"><header><span class="chip e-${esc(p.estado)}">${esc(ESTADOS[p.estado]||p.estado)}</span><time>${esc(fmt(p.fecha))}</time><span class="int" title="Intensidad ${+p.intensidad||0} de 5">${[1,2,3,4,5].map(i=>`<i class="${i<=p.intensidad?'on':''}"></i>`).join('')}</span><span>· la anotó ${esc(NOM[p.autor]||'')}</span></header>
+      <h3>${esc(p.titulo)}</h3>${campos.length?`<dl>${campos.map(([t,v])=>`<div><dt>${t}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`:''}
+      <div class="lados">${lado('oso')}${lado('koala')}</div>
+      <label>El acuerdo al que llegamos<textarea data-f="acuerdo" placeholder="Qué vamos a hacer distinto">${esc(p.acuerdo)}</textarea></label>
+      <div class="acc"><select data-f="estado" aria-label="Estado">${Object.entries(ESTADOS).map(([k,t])=>`<option value="${k}" ${p.estado===k?'selected':''}>${t}</option>`).join('')}</select><button type="button" data-act="guardar">Guardar cambios</button><button type="button" class="del" data-act="borrar">Borrar</button></div></article>`}).join('')
+      :`<p class="vacio">${S.peleas.length?'No hay nada en este filtro.':'La bitácora está vacía. Ojalá siga así un buen rato.'}</p>`;
+  });
+}
+$('#lista-peleas').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const card=b.closest('.pelea'),id=card.dataset.id;if(!listo())return;
+  if(b.dataset.act==='borrar')return borrarBtn(b,()=>db.doc('peleas/'+id).delete().catch(err));
+  const o={};card.querySelectorAll('[data-f]').forEach(f=>{if(!f.readOnly)o[f.dataset.f]=f.value});
+  b.textContent='Guardando…';db.doc('peleas/'+id).update(o).then(()=>{b.textContent='Guardado';setTimeout(()=>{b.textContent='Guardar cambios';if(document.activeElement===b)b.blur()},1200)}).catch(err)});
+
+/* cosas buenas */
+$('#f-buena').addEventListener('submit',e=>{e.preventDefault();if(!listo())return;const id=uid();
+  db.doc('buenas/'+id).set({id,autor:yo,texto:$('#b-texto').value.trim(),fecha:iso(new Date()),creado:Date.now()}).then(()=>e.target.reset()).catch(err)});
+function rBuenas(){
+  const L=[...S.buenas].sort((a,b)=>(b.creado||0)-(a.creado||0));
+  $('#lista-buenas').innerHTML=L.length?L.map(b=>`<div class="nota-b" data-id="${esc(b.id)}"><p>${esc(b.texto)}</p><footer><span>${esc(NOM[b.autor]||'')} · ${esc(fmt(b.fecha))}</span><button type="button" class="del">Quitar</button></footer></div>`).join(''):'<p class="vacio">El muro espera su primera nota bonita.</p>';
+}
+$('#lista-buenas').addEventListener('click',e=>{const b=e.target.closest('.del');if(!b||!listo())return;borrarBtn(b,()=>db.doc('buenas/'+b.closest('[data-id]').dataset.id).delete().catch(err))});
+
+/* acuerdos */
+$('#f-acuerdo').addEventListener('submit',e=>{e.preventDefault();if(!listo())return;const id=uid();
+  db.doc('acuerdos/'+id).set({id,autor:yo,texto:$('#a-texto').value.trim(),cumplido:false,creado:Date.now()}).then(()=>e.target.reset()).catch(err)});
+function rAcuerdos(){
+  const L=[...S.acuerdos].sort((a,b)=>(a.creado||0)-(b.creado||0));
+  $('#lista-acuerdos').innerHTML=L.length?L.map(a=>`<li data-id="${esc(a.id)}" class="${a.cumplido?'ok':''}"><input type="checkbox" aria-label="Lo estamos cumpliendo" ${a.cumplido?'checked':''}><span>${esc(a.texto)}<small>${a.cumplido?'Lo estamos cumpliendo':'Por trabajar'} · propuesto por ${esc(NOM[a.autor]||'')}</small></span><button type="button" class="del">Borrar</button></li>`).join(''):'<p class="vacio">Aún no hay acuerdos. El primero puede salir de la próxima conversación.</p>';
+}
+$('#lista-acuerdos').addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;const id=li.dataset.id;
+  if(e.target.matches('input[type=checkbox]')){if(!listo()){e.preventDefault();return}db.doc('acuerdos/'+id).update({cumplido:e.target.checked}).catch(err)}
+  else if(e.target.closest('.del')&&listo())borrarBtn(e.target.closest('.del'),()=>db.doc('acuerdos/'+id).delete().catch(err))});
+
+/* fechas */
+function proxima(f){const d=parse(f.fecha),h=hoyD();if(!d)return null;
+  if(!f.anual){const dias=Math.round((d-h)/864e5);return{dias,cuando:d}}
+  let n=new Date(h.getFullYear(),d.getMonth(),d.getDate());if(n<h)n=new Date(h.getFullYear()+1,d.getMonth(),d.getDate());
+  return{dias:Math.round((n-h)/864e5),cuando:n,anos:n.getFullYear()-d.getFullYear()}}
+$('#f-fecha').addEventListener('submit',e=>{e.preventDefault();if(!listo())return;const id=uid();
+  db.doc('fechas/'+id).set({id,autor:yo,titulo:$('#fe-titulo').value.trim(),fecha:$('#fe-fecha').value,anual:$('#fe-anual').checked,creado:Date.now()}).then(()=>{e.target.reset();$('#fe-anual').checked=true}).catch(err)});
+function rFechas(){
+  const L=S.fechas.map(f=>({f,p:proxima(f)})).filter(x=>x.p).sort((a,b)=>{const A=a.p.dias<0?1e6-a.p.dias:a.p.dias,B=b.p.dias<0?1e6-b.p.dias:b.p.dias;return A-B});
+  $('#lista-fechas').innerHTML=L.length?L.map(({f,p})=>{
+    const num=p.dias===0?'Hoy':Math.abs(p.dias),lab=p.dias===0?'':p.dias>0?(p.dias===1?'día falta':'días faltan'):'días atrás';
+    const det=`${fmt(iso(p.cuando))}${f.anual?` · se repite cada año${p.anos>0?` · cumple ${p.anos} ${p.anos===1?'año':'años'}`:''}`:''}`;
+    return `<div class="fe ${p.dias===0?'hoy':''}" data-id="${esc(f.id)}"><div class="num">${num}<small>${lab}</small></div><div><h3>${esc(f.titulo)}</h3><p>${esc(det)}</p></div><button type="button" class="del">Borrar</button></div>`}).join('')
+    :'<p class="vacio">Agreguen su aniversario y sus cumpleaños para empezar.</p>';
+}
+$('#lista-fechas').addEventListener('click',e=>{const b=e.target.closest('.del');if(!b||!listo())return;borrarBtn(b,()=>db.doc('fechas/'+b.closest('[data-id]').dataset.id).delete().catch(err))});
+
+/* config */
+const guardarConfig=o=>{if(!listo())return;db.doc('config/cueva').set({...S.config,...o}).catch(err)};
+$('#f-config').addEventListener('submit',e=>{e.preventDefault();guardarConfig({desde:$('#c-desde').value})});
+$('#f-pausa').addEventListener('submit',e=>{e.preventDefault();guardarConfig({pausa:$('#c-pausa').value.trim()});$('#c-pausa').value=''});
+function rConfig(){const c=S.config;
+  if(document.activeElement!==$('#c-desde'))$('#c-desde').value=c.desde||'';
+  $('#pausa-ver').textContent=c.pausa||'Aún no la eligen';
+  const d=parse(c.desde);
+  if(d){const n=Math.floor((hoyD()-d)/864e5);$('#dias').innerHTML=`Llevamos <b>${n.toLocaleString('es-CL')}</b> días en la cueva`}
+}
+
+function todo(){rAnimo();rPeleas();rBuenas();rAcuerdos();rFechas();rConfig()}
+pintarYo();todo();
+
+/* ---- conexión con Supabase ---- */
+const CFG=window.CUEVA||{};
+let clave='';try{clave=localStorage.getItem('cueva-clave')||''}catch(e){}
+const CACHE={};let firma='';
+async function rpc(fn,args){
+  const r=await fetch(CFG.url.replace(/\/$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:CFG.key,'Content-Type':'application/json'},body:JSON.stringify(args)});
+  const tx=await r.text();
+  if(!r.ok)throw new Error(/clave/i.test(tx)?'clave':tx||('Error '+r.status));
+  return tx?JSON.parse(tx):null;
+}
+async function cargar(){
+  const filas=await rpc('cueva_listar',{c:clave});
+  const f=JSON.stringify(filas);if(f===firma)return;firma=f;
+  for(const k in CACHE)delete CACHE[k];
+  S.peleas=[];S.buenas=[];S.acuerdos=[];S.fechas=[];S.animo={};S.config={};
+  for(const r of filas||[]){CACHE[r.id]=r.data;const[col,id]=r.id.split('/');
+    if(col in R){S[col].push({...r.data,id})}else if(col==='animo'){S.animo[r.data.quien||id]=r.data}else if(r.id==='config/cueva'){S.config={...r.data}}}
+  todo();
+}
+const R={peleas:1,buenas:1,acuerdos:1,fechas:1};
+const escribir=(p,d)=>rpc('cueva_guardar',{c:clave,p_id:p,p_col:p.split('/')[0],p_data:d}).then(cargar);
+const dbShim={doc:p=>({set:d=>escribir(p,d),update:d=>escribir(p,{...(CACHE[p]||{}),...d}),delete:()=>rpc('cueva_borrar',{c:clave,p_id:p}).then(cargar)})};
+async function entrar(){
+  const msg=$('#login-msg');msg.textContent='Entrando…';
+  try{await cargar();db=dbShim;try{localStorage.setItem('cueva-clave',clave)}catch(e){}
+    $('#login').hidden=true;aviso('');setInterval(()=>cargar().catch(()=>{}),6000);
+  }catch(e){db=null;$('#login').hidden=false;msg.textContent=e.message==='clave'?'Esa clave no es. Intenta de nuevo.':'No pude conectar: '+e.message}
+}
+let creando=false;
+$('#f-login').addEventListener('submit',async e=>{e.preventDefault();clave=$('#login-clave').value.trim();
+  if(creando){if(clave.length<4){$('#login-msg').textContent='Usa al menos 4 caracteres.';return}
+    if(clave!==$('#login-clave2').value.trim()){$('#login-msg').textContent='Las dos claves no coinciden.';return}
+    try{await rpc('cueva_crear_clave',{c:clave})}catch(er){$('#login-msg').textContent='No se pudo crear: '+er.message;return}
+    creando=false;$('#login-clave2').hidden=true}
+  entrar()});
+(async()=>{
+  if(!CFG.url||!CFG.key){$('#login-msg').textContent='Falta la configuración de Supabase.';return}
+  if(clave)return entrar();
+  try{if(!(await rpc('cueva_tiene_clave',{}))){creando=true;$('#login-t').textContent='Creen la clave de la cueva';$('#login-clave2').hidden=false;$('#login-btn').textContent='Crear clave y entrar';$('#login-clave').autocomplete='new-password'}}catch(e){$('#login-msg').textContent='No pude conectar: '+e.message}
+})();
+}
+</script>
+
+</body>
+</html>
