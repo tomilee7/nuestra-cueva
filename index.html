@@ -135,7 +135,7 @@ nav.scroll a:hover{border-color:var(--rosa);color:var(--rosa)}
   </div>
 </header>
 <div class="navbar"><nav class="scroll w" aria-label="Secciones">
-  <a href="#nosotros">Nosotros</a><a href="#animo">Cómo estamos</a><a href="#peleas">Peleas y malestares</a><a href="#buenas">Cosas buenas</a><a href="#acuerdos">Acuerdos</a><a href="#fechas">Fechas importantes</a><a href="#reglas">Reglas de la cueva</a>
+  <a href="#nosotros">Nosotros</a><a href="#animo">Cómo estamos</a><a href="#planta">Plantita</a><a href="#peleas">Peleas y malestares</a><a href="#buenas">Cosas buenas</a><a href="#acuerdos">Acuerdos</a><a href="#fechas">Fechas importantes</a><a href="#reglas">Reglas de la cueva</a>
 </nav></div>
 
 <style>
@@ -184,6 +184,71 @@ nav.scroll a:hover{border-color:var(--rosa);color:var(--rosa)}
     <div class="animo-g" id="animo-g"></div>
     <div class="opts" id="animo-opts" role="group" aria-label="Cómo me siento"></div>
     <div class="fila"><input id="animo-nota" maxlength="200" placeholder="Algo que quieras que el otro sepa (opcional)"><button type="button" id="animo-btn">Compartir cómo estoy</button></div>
+  </div>
+</section>
+
+<style>
+#planta{background:var(--rosa);color:var(--osc)}
+.pl-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+@media(max-width:820px){.pl-grid{grid-template-columns:minmax(0,1fr)}}
+.pl-esc{position:relative;background:radial-gradient(circle at 50% 35%,#fff7fa 0,#ffd3e3 60%,#f6b3cc 100%);border-radius:28px;padding:12px;border:2px solid #e58fb0}
+.pl-esc svg{width:100%;height:auto;display:block;max-height:460px;cursor:pointer}
+.globo{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:#fff;color:var(--osc);border-radius:16px;padding:8px 14px;font-size:15px;max-width:88%;text-align:center;box-shadow:0 4px 0 #e58fb0;z-index:2}
+.globo:empty{display:none}
+.pl-nombre{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.pl-nombre h3{font-size:42px}
+#pl-renom[hidden]{display:none}
+.barras{display:grid;gap:10px;margin:16px 0}
+.barra{display:grid;grid-template-columns:84px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:14px;font-weight:500}
+.barra div{height:12px;background:#fff3f7;border-radius:99px;overflow:hidden;border:1px solid #e58fb0}
+.barra i{display:block;height:100%;background:var(--osc);border-radius:99px;transition:width .6s}
+.barra i.baja{background:#d6336c}
+.acciones{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.armario{display:grid;gap:10px;margin-top:16px}
+.armario .opts{margin:6px 0 0}
+.armario .opts button{background:#fff3f7;color:var(--osc);border:1px solid #e58fb0;font-weight:500;min-height:40px}
+.armario .opts button[aria-pressed=true]{background:var(--osc);color:var(--rosa)}
+.pl-info{font-size:14px;color:#5a3445;margin:6px 0}
+.polvo{cursor:pointer}
+@keyframes gota{0%{transform:translateY(-30px);opacity:0}25%{opacity:1}100%{transform:translateY(70px);opacity:0}}
+.gotas circle{animation:gota 1.2s ease-in forwards}
+@keyframes baila{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+.baila{animation:baila .7s ease-in-out 3;transform-origin:150px 235px}
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:28px 0 0;padding:0;list-style:none}
+.ideas li{background:#fff3f7;border-radius:16px;padding:14px;font-size:14px}
+.ideas b{display:block;font-family:"Cormorant Garamond",serif;font-size:21px;font-weight:600}
+</style>
+<section id="planta">
+  <div class="w">
+    <h2>Nuestra plantita</h2>
+    <p class="lead">Una mascota que cuidamos entre los dos. Si la olvidan se pone mustia; si la cuidan juntos el mismo día, le sale una flor.</p>
+    <div class="pl-grid">
+      <div class="pl-esc"><div class="globo" id="pl-globo" role="status"></div><svg id="pl-svg" viewBox="0 0 300 340" role="img" aria-label="La plantita de la cueva; tócala para que te hable"></svg></div>
+      <div>
+        <div class="pl-nombre"><h3 id="pl-nom">Plantita</h3><button type="button" class="sec" id="pl-renombrar">Ponerle nombre</button></div>
+        <div id="pl-renom" class="fila" hidden style="margin-top:8px"><input id="pl-nom-in" maxlength="30" placeholder="Nombre de la plantita"><button type="button" id="pl-nom-ok">Guardar</button></div>
+        <p class="pl-info" id="pl-estado"></p>
+        <div class="barras" id="pl-barras"></div>
+        <div class="acciones">
+          <button type="button" data-pl="regar">Regar</button>
+          <button type="button" data-pl="luz">Abrir la cortina</button>
+          <button type="button" data-pl="cantar">Cantarle</button>
+        </div>
+        <div class="fila"><input id="pl-msg" maxlength="140" placeholder="Dile algo; se lo contará al otro"><button type="button" id="pl-msg-btn">Decírselo</button></div>
+        <div class="armario">
+          <div><b>Ropa y accesorios</b><div class="opts" id="pl-acc"></div></div>
+          <div><b>Maceta</b><div class="opts" id="pl-mac"></div></div>
+        </div>
+        <p class="pl-info" id="pl-flores"></p>
+      </div>
+    </div>
+    <ul class="ideas">
+      <li><b>Riego en pareja</b>Si los dos la cuidan el mismo día, florece: una flor por cada día de equipo.</li>
+      <li><b>Siente las peleas</b>Con una pelea abierta en la bitácora se pone cabizbaja. Cuando la marcan resuelta, le nace una flor.</li>
+      <li><b>Mensajera</b>Lo que le digas a la planta se lo repite al otro cuando la visite.</li>
+      <li><b>Polvo en las hojas</b>Cada tanto se le juntan manchitas: tócalas para limpiarla.</li>
+      <li><b>No la ahogues</b>Si ya está regada y le das más agua, se queja. Hay que conocerla.</li>
+    </ul>
   </div>
 </section>
 
@@ -462,7 +527,119 @@ function rConfig(){const c=S.config;
   if(d){const n=Math.floor((hoyD()-d)/864e5);$('#dias').innerHTML=`Llevamos <b>${n.toLocaleString('es-CL')}</b> días en la cueva`}
 }
 
-function todo(){rAnimo();rPeleas();rBuenas();rAcuerdos();rFechas();rConfig()}
+/* ---- plantita ---- */
+const HR=36e5;
+const ACC=[['','Nada'],['sombrero','Sombrero de paja'],['mono','Moño rosado'],['lentes','Lentes de sol'],['corona','Corona de flores'],['bufanda','Bufanda'],['gorro','Gorro de oso']];
+const MAC=[['negra','Negra'],['rosa','Rosada'],['corazones','Con corazones'],['koala','De koala']];
+const FRASES=['Gracias por pasar a verme.','Hoy me siento muy fotosintética.','¿Ya le dijiste algo lindo al otro hoy?','El Oso y la Koala son mis personas favoritas.','Estoy creciendo, igual que ustedes.','Te mando un abrazo de hojita.','Cuando pelean, me pongo mustia. Solo digo.','Me encanta vivir en esta cueva.','No importa quién me riegue: los quiero a los dos.','Una tregua a tiempo vale más que tener la razón.'];
+const CANTOS=['Muevo las hojas al ritmo.','Me balanceo feliz con tu canción.','Tarareo algo parecido a una canción de amor.'];
+let plDice='',plDiceT=0,plGotas=0,plBaila=0;
+const PL=()=>S.planta||{};
+const hrs=t=>t?(Date.now()-t)/HR:1e9;
+const hace=t=>{if(!t)return'nunca';const h=hrs(t);return h<1?'hace un rato':h<24?`hace ${Math.floor(h)} ${Math.floor(h)===1?'hora':'horas'}`:`hace ${Math.floor(h/24)} ${Math.floor(h/24)===1?'día':'días'}`};
+function plCalc(){const p=PL();
+  const agua=p.riego?Math.max(0,Math.min(100,100-hrs(p.riego)/72*100)):35;
+  const luz=p.luz?Math.max(0,Math.min(100,100-hrs(p.luz)/36*100)):40;
+  const desde=p.polvoDesde||p.creada;
+  const polvo=desde?Math.max(0,Math.min(5,Math.floor(hrs(desde)/8))-(p.quitadas||0)):0;
+  const tension=S.peleas.some(x=>x.estado==='abierta');
+  const salud=Math.max(0,Math.min(100,Math.round((agua+luz)/2-polvo*5-(tension?15:0))));
+  const puntos=p.puntos||0,etapa=puntos<8?0:puntos<25?1:puntos<50?2:3;
+  const resueltas=S.peleas.filter(x=>x.estado==='resuelta').length;
+  return{agua,luz,polvo,tension,salud,etapa,puntos,resueltas,flores:(p.diasEquipo||0)+resueltas};
+}
+function decir(t){plDice=t;plDiceT=Date.now();rPlanta();setTimeout(rPlanta,6200)}
+function plGlobo(c,p){
+  if(plDice&&Date.now()-plDiceT<6000)return plDice;
+  const m=p.mensaje;if(m&&yo&&m.de!==yo&&hrs(m.ts)<72)return `${NOM[m.de]} me pidió decirte: "${m.texto}"`;
+  if(c.tension)return'Siento tensión en la cueva…';
+  if(c.agua<25)return'Tengo sed…';
+  if(c.luz<25)return'Está muy oscuro aquí.';
+  if(c.polvo>2)return'Tengo polvo en las hojas, ¿me limpias?';
+  return c.salud>70?'Estoy feliz.':'';
+}
+function plSVG(c,p){
+  const mac=p.maceta||'negra',acc=p.accesorio||'';
+  const C={negra:['#1b1417','#2b2026'],rosa:['#ff7fae','#ffb3cd'],corazones:['#fff3f7','#ffd6e4'],koala:['#b9b1bb','#cfc8d1']}[mac];
+  const hoja=c.salud>50?'#4f9d69':c.salud>25?'#8fa35c':'#a3895a';
+  const caida=(100-c.salud)/100*35,alto=[55,95,130,160][c.etapa],top=230-alto,pares=[1,2,3,4][c.etapa];
+  let s='<ellipse cx="150" cy="326" rx="80" ry="10" fill="#e58fb0" opacity=".5"/>';
+  s+=`<g id="pl-cuerpo" class="${Date.now()-plBaila<2200?'baila':''}"><g transform="rotate(${c.salud<30?6:0} 150 230)">`;
+  s+=`<path d="M150 232 Q${150+(c.salud<40?18:4)} ${232-alto/2} 150 ${top}" stroke="${hoja}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+  const puntas=[];
+  for(let i=0;i<pares;i++){const y=228-(i+1)*(alto/(pares+1));
+    for(const d of[-1,1]){const a=d*(-30+caida);const cx=150+d*26;
+      s+=`<ellipse cx="${cx}" cy="${y}" rx="26" ry="11" fill="${hoja}" transform="rotate(${a} 150 ${y})"/>`;
+      const rad=a*Math.PI/180;puntas.push([150+d*48*Math.cos(rad),y+d*48*Math.sin(rad)])}}
+  s+=`<ellipse cx="150" cy="${top-8}" rx="10" ry="16" fill="${hoja}"/>`;
+  const nf=Math.min(c.flores,puntas.length+1);
+  const fl=[...puntas,[150,top-20]];
+  for(let i=0;i<nf;i++){const[x,y]=fl[i];
+    s+=[0,72,144,216,288].map(g=>`<circle cx="${x+8*Math.cos(g*Math.PI/180)}" cy="${y+8*Math.sin(g*Math.PI/180)}" r="6" fill="#ff7fae"/>`).join('')+`<circle cx="${x}" cy="${y}" r="4.5" fill="#fff3f7"/>`}
+  for(let i=0;i<c.polvo;i++){const q=puntas[i%puntas.length]||[150,top];
+    s+=`<circle class="polvo" data-polvo="1" cx="${(150+q[0])/2+(i%2?6:-6)}" cy="${q[1]+(i>1?6:-4)}" r="6.5" fill="#8b6b4a" opacity=".85"><title>Toca para limpiar</title></circle>`}
+  if(acc==='sombrero')s+=`<ellipse cx="150" cy="${top-20}" rx="38" ry="8" fill="#e8c27a"/><path d="M128 ${top-21}q22-34 44 0z" fill="#e8c27a"/><rect x="129" y="${top-28}" width="42" height="6" fill="#ff7fae"/>`;
+  if(acc==='mono')s+=`<path d="M150 ${top-24}l-22-12v24z M150 ${top-24}l22-12v24z" fill="#ff7fae"/><circle cx="150" cy="${top-24}" r="6" fill="#d6336c"/>`;
+  if(acc==='corona')s+=[-30,-15,0,15,30].map((dx,i)=>`<circle cx="${150+dx}" cy="${top-22+Math.abs(dx)/4}" r="6" fill="${i%2?'#fff3f7':'#ff7fae'}"/>`).join('');
+  if(acc==='gorro')s+=`<circle cx="130" cy="${top-34}" r="9" fill="#1b1417"/><circle cx="170" cy="${top-34}" r="9" fill="#1b1417"/><path d="M126 ${top-14}q24-40 48 0z" fill="#1b1417"/><rect x="124" y="${top-16}" width="52" height="8" rx="4" fill="#2b2026"/>`;
+  s+='</g>';
+  s+=`<path d="M95 246H205L192 320H108Z" fill="${C[0]}"/><rect x="86" y="228" width="128" height="22" rx="7" fill="${C[1]}"/>`;
+  if(mac==='corazones')s+=[[120,280],[178,290],[150,305],[135,258],[170,262]].map(([x,y])=>`<path d="M${x} ${y}c-3-5-10-3-9 2 1 4 9 8 9 8s8-4 9-8c1-5-6-7-9-2z" fill="#ff7fae"/>`).join('');
+  if(mac==='koala')s+=`<circle cx="86" cy="236" r="16" fill="#b9b1bb"/><circle cx="86" cy="236" r="9" fill="#ffd0e0"/><circle cx="214" cy="236" r="16" fill="#b9b1bb"/><circle cx="214" cy="236" r="9" fill="#ffd0e0"/><ellipse cx="150" cy="290" rx="9" ry="11" fill="#1b1417"/>`;
+  const ojo=mac==='negra'?'#f7eef2':'#1b1417';
+  if(c.salud>60)s+=`<path d="M124 270q7-8 14 0M162 270q7-8 14 0" stroke="${ojo}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+  else s+=`<circle cx="131" cy="268" r="4" fill="${ojo}"/><circle cx="169" cy="268" r="4" fill="${ojo}"/>`;
+  if(mac!=='koala')s+=c.salud>60?`<path d="M140 284q10 9 20 0" stroke="${ojo}" stroke-width="3" fill="none" stroke-linecap="round"/>`:c.salud>30?`<path d="M141 288h18" stroke="${ojo}" stroke-width="3" stroke-linecap="round"/>`:`<path d="M140 292q10-9 20 0" stroke="${ojo}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M169 276q-3 7 0 9q3-2 0-9z" fill="#6ec1e4"/>`;
+  s+='<circle cx="118" cy="280" r="6" fill="#ff9cc0" opacity=".7"/><circle cx="182" cy="280" r="6" fill="#ff9cc0" opacity=".7"/>';
+  if(acc==='lentes')s+=`<rect x="117" y="259" width="28" height="18" rx="7" fill="#1b1417"/><rect x="155" y="259" width="28" height="18" rx="7" fill="#1b1417"/><path d="M145 266h10" stroke="#1b1417" stroke-width="3"/>`;
+  if(acc==='bufanda')s+=`<rect x="84" y="240" width="132" height="14" rx="7" fill="#ff7fae"/><path d="M180 250l8 34h-14l-2-34z" fill="#ff7fae"/><path d="M100 240v14M120 240v14M140 240v14M160 240v14M200 240v14" stroke="#fff3f7" stroke-width="3"/>`;
+  s+='</g>';
+  if(Date.now()-plGotas<1500)s+='<g class="gotas" fill="#6ec1e4">'+[120,140,160,180,150].map((x,i)=>`<circle cx="${x}" cy="${top-10+i*8}" r="4" style="animation-delay:${i*.12}s"/>`).join('')+'</g>';
+  return s;
+}
+function rPlanta(){
+  const p=PL(),c=plCalc();
+  $('#pl-svg').innerHTML=plSVG(c,p);
+  $('#pl-globo').textContent=plGlobo(c,p);
+  $('#pl-nom').textContent=p.nombre||'Plantita';
+  const animo=c.salud>70?'feliz':c.salud>45?'tranquila':c.salud>20?'decaída':'muy mustia';
+  $('#pl-estado').textContent=`${p.nombre||'La plantita'} está ${animo}. `+(p.riego?`La regó ${NOM[p.riegoPor]||''} ${hace(p.riego)}.`:'Todavía nadie la riega.');
+  $('#pl-barras').innerHTML=[['Agua',c.agua],['Luz',c.luz],['Limpieza',100-c.polvo*20],['Ánimo',c.salud]].map(([t,v])=>`<div class="barra"><span>${t}</span><div><i class="${v<30?'baja':''}" style="width:${Math.round(v)}%"></i></div><span>${Math.round(v)}%</span></div>`).join('');
+  $('#pl-acc').innerHTML=ACC.map(([k,t])=>`<button type="button" data-acc="${k}" aria-pressed="${(p.accesorio||'')===k}">${t}</button>`).join('');
+  $('#pl-mac').innerHTML=MAC.map(([k,t])=>`<button type="button" data-mac="${k}" aria-pressed="${(p.maceta||'negra')===k}">${t}</button>`).join('');
+  const et=['brote','plantita','planta joven','planta grande'][c.etapa];
+  $('#pl-flores').textContent=`Flores: ${c.flores} (${p.diasEquipo||0} por días de equipo, ${c.resueltas} por peleas resueltas). Etapa: ${et}, ${c.puntos} puntos de cariño.`;
+}
+async function plAccion(tipo,extra){
+  if(!listo())return;
+  const p={...PL()},now=Date.now(),c=plCalc();let msg='';
+  p.creada=p.creada||now;p.polvoDesde=p.polvoDesde||now;p.puntos=p.puntos||0;
+  if(tipo==='regar'){if(c.agua>90)msg='¡Ya estoy regada! Si me das más, me ahogo.';else{p.riego=now;p.riegoPor=yo;p.puntos+=3;plGotas=now;msg=`Glu, glu… gracias, ${NOM[yo]}.`}}
+  if(tipo==='luz'){if(c.luz>90)msg='Ya tengo harta luz, gracias.';else{p.luz=now;p.puntos+=2;msg='Qué rico el sol.'}}
+  if(tipo==='cantar'){plBaila=now;if(hrs(p.canto)>1){p.puntos+=1;p.canto=now}msg=CANTOS[Math.floor(Math.random()*CANTOS.length)]}
+  if(tipo==='limpiar'){if(c.polvo<1)return;p.quitadas=(p.quitadas||0)+1;p.puntos+=1;if(c.polvo<=1){p.polvoDesde=now;p.quitadas=0;msg='¡Quedé brillante!'}else msg='Una manchita menos.'}
+  if(tipo==='msg'){p.mensaje={de:yo,texto:extra,ts:now};if(hrs(p.msgPuntos)>1){p.puntos+=2;p.msgPuntos=now}msg=`Se lo contaré a ${yo==='oso'?NOM.koala:NOM.oso}.`}
+  if(tipo==='acc'){p.accesorio=extra;msg=extra?'¿Cómo me veo?':'Al natural.'}
+  if(tipo==='mac'){p.maceta=extra;msg='Casa nueva.'}
+  if(tipo==='nombre'){p.nombre=extra;msg=`Me encanta llamarme ${extra}.`}
+  if(['regar','luz','cantar','limpiar','msg'].includes(tipo)){
+    const d=iso(new Date());p.dias={...(p.dias||{})};const dd={...(p.dias[d]||{})};dd[yo]=true;
+    if(dd.oso&&dd.koala&&!dd.flor){dd.flor=true;p.diasEquipo=(p.diasEquipo||0)+1;msg='¡Hoy me cuidaron los dos! Me salió una flor nueva.'}
+    p.dias[d]=dd;const ks=Object.keys(p.dias).sort();while(ks.length>10)delete p.dias[ks.shift()];
+  }
+  S.planta=p;if(msg)decir(msg);else rPlanta();
+  try{await escribir('planta/estado',p)}catch(e){err(e)}
+}
+document.querySelectorAll('[data-pl]').forEach(b=>b.addEventListener('click',()=>plAccion(b.dataset.pl)));
+$('#pl-svg').addEventListener('click',e=>{if(e.target.closest('[data-polvo]'))plAccion('limpiar');else decir(FRASES[Math.floor(Math.random()*FRASES.length)])});
+$('#pl-acc').addEventListener('click',e=>{const b=e.target.closest('[data-acc]');if(b)plAccion('acc',b.dataset.acc)});
+$('#pl-mac').addEventListener('click',e=>{const b=e.target.closest('[data-mac]');if(b)plAccion('mac',b.dataset.mac)});
+$('#pl-msg-btn').addEventListener('click',()=>{const t=$('#pl-msg').value.trim();if(!t)return;plAccion('msg',t);$('#pl-msg').value=''});
+$('#pl-renombrar').addEventListener('click',()=>{$('#pl-renom').hidden=!$('#pl-renom').hidden;$('#pl-nom-in').value=PL().nombre||'';$('#pl-nom-in').focus()});
+$('#pl-nom-ok').addEventListener('click',()=>{const t=$('#pl-nom-in').value.trim();if(!t)return;$('#pl-renom').hidden=true;plAccion('nombre',t)});
+setInterval(rPlanta,60000);
+
+function todo(){rAnimo();rPeleas();rBuenas();rAcuerdos();rFechas();rConfig();rPlanta()}
 pintarYo();todo();
 
 /* ---- conexión con Supabase ---- */
@@ -479,9 +656,9 @@ async function cargar(){
   const filas=await rpc('cueva_listar',{c:clave});
   const f=JSON.stringify(filas);if(f===firma)return;firma=f;
   for(const k in CACHE)delete CACHE[k];
-  S.peleas=[];S.buenas=[];S.acuerdos=[];S.fechas=[];S.animo={};S.config={};
+  S.peleas=[];S.buenas=[];S.acuerdos=[];S.fechas=[];S.animo={};S.config={};S.planta={};
   for(const r of filas||[]){CACHE[r.id]=r.data;const[col,id]=r.id.split('/');
-    if(col in R){S[col].push({...r.data,id})}else if(col==='animo'){S.animo[r.data.quien||id]=r.data}else if(r.id==='config/cueva'){S.config={...r.data}}}
+    if(col in R){S[col].push({...r.data,id})}else if(col==='animo'){S.animo[r.data.quien||id]=r.data}else if(r.id==='config/cueva'){S.config={...r.data}}else if(r.id==='planta/estado'){S.planta={...r.data}}}
   todo();
 }
 const R={peleas:1,buenas:1,acuerdos:1,fechas:1};
