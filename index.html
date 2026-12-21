@@ -48,6 +48,7 @@ button.sec{background:transparent;color:inherit;border:1px solid currentColor}
   <button type="submit" id="login-btn">Entrar</button>
   <div id="login-msg" role="status"></div>
 </form></div>
+<div id="pausa-banner" hidden role="status"></div>
 
 <style>
 .hero{padding:28px 0 40px;background:radial-gradient(120% 90% at 70% 40%,#3b1a2a 0%,var(--negro) 62%)}
@@ -178,7 +179,7 @@ nav.scroll a:hover{border-color:var(--rosa);color:var(--rosa)}
   </div>
 </header>
 <div class="navbar"><nav class="scroll w" aria-label="Secciones">
-  <a href="#nosotros">Nosotros</a><a href="#animo">Cómo estamos</a><a href="#planta">Plantita</a><a href="#peleas">Peleas y malestares</a><a href="#buenas">Cosas buenas</a><a href="#acuerdos">Acuerdos</a><a href="#fechas">Fechas importantes</a><a href="#reglas">Reglas de la cueva</a>
+  <a href="#nosotros">Nosotros</a><a href="#animo">Cómo estamos</a><a href="#calma">Rincón de calma</a><a href="#planta">Plantita</a><a href="#cocina">Cocina del Oso</a><a href="#peleas">Peleas y malestares</a><a href="#buenas">Cosas buenas</a><a href="#acuerdos">Acuerdos</a><a href="#fechas">Fechas importantes</a><a href="#reglas">Reglas de la cueva</a>
 </nav></div>
 
 <style>
@@ -227,6 +228,113 @@ nav.scroll a:hover{border-color:var(--rosa);color:var(--rosa)}
     <div class="animo-g" id="animo-g"></div>
     <div class="opts" id="animo-opts" role="group" aria-label="Cómo me siento"></div>
     <div class="fila"><input id="animo-nota" maxlength="200" placeholder="Algo que quieras que el otro sepa (opcional)"><button type="button" id="animo-btn">Compartir cómo estoy</button></div>
+  </div>
+</section>
+
+<style>
+#calma{background:var(--negro)}
+.c-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:820px){.c-grid{grid-template-columns:minmax(0,1fr)}}
+.c-card{background:var(--carbon);border:1px solid var(--linea);border-radius:22px;padding:22px;display:grid;gap:12px;align-content:start}
+.c-card h3{font-size:30px;color:var(--rosa)}
+.c-card p{margin:0;color:var(--suave)}
+.c-ancho{grid-column:1/-1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{background:transparent;color:var(--tinta);border:1px solid var(--linea);font-weight:500;min-height:40px;padding:0 14px}
+.chips button[aria-pressed=true]{background:var(--rosa);color:var(--osc);border-color:var(--rosa)}
+.paso{font-size:13px;font-weight:700;color:var(--rosa2);letter-spacing:.02em}
+.preview{background:#fff3f7;color:var(--osc);border-radius:16px;padding:14px 16px;font-family:"Cormorant Garamond",serif;font-size:22px;line-height:1.25;min-height:56px}
+.termo{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.termo button{min-height:44px;padding:0;border-radius:10px;background:var(--linea);color:var(--tinta);font-weight:700}
+.termo button.on{background:linear-gradient(#ff7fae,#e0315f);color:#fff}
+.sug{background:#2a1d24;border-left:4px solid var(--rosa2);border-radius:10px;padding:12px 14px}
+.termos-ambos{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--suave)}
+.termos-ambos b{color:var(--tinta)}
+#quema{min-height:110px}
+#quema.ardiendo{animation:arde 1.6s ease-in forwards}
+@keyframes arde{0%{color:var(--tinta)}30%{color:#ffb347;text-shadow:0 0 8px #ff7a1a}100%{color:transparent;text-shadow:0 -30px 20px #ff7a1a00;filter:blur(3px);transform:translateY(-14px)}}
+.cajaq{position:relative}
+.chispa{position:absolute;bottom:10px;width:6px;height:6px;border-radius:50%;background:#ffb347;animation:sube 1.4s ease-out forwards;pointer-events:none}
+@keyframes sube{to{transform:translateY(-120px) scale(.2);opacity:0}}
+.plato-zona{display:grid;place-items:center;min-height:220px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.plato-zona svg{width:200px;height:200px}
+.trozo{animation:vuela .7s ease-out forwards}
+@keyframes vuela{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+.btn-pausa{min-height:64px;font-size:18px}
+.mens{display:grid;gap:10px}
+.men{background:#fff3f7;color:var(--osc);border-radius:16px;padding:14px 16px}
+.men p{margin:0;color:var(--osc);font-family:"Cormorant Garamond",serif;font-size:21px;line-height:1.25}
+.men small{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px;color:#7a4a5e;align-items:center}
+.men button{min-height:36px;padding:0 14px;background:var(--osc);color:var(--rosa)}
+.pat{display:grid;gap:8px}
+.pat-f{display:grid;grid-template-columns:130px minmax(0,1fr) 28px;gap:10px;align-items:center;font-size:14px}
+.pat-f div{height:10px;background:var(--linea);border-radius:99px;overflow:hidden}.pat-f i{display:block;height:100%;background:var(--rosa2)}
+#pausa-banner{position:fixed;top:0;left:0;right:0;z-index:30;background:#e0315f;color:#fff3f7;padding:12px 16px;text-align:center;font-weight:700;display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap}
+#pausa-banner[hidden]{display:none}
+#pausa-banner button{min-height:36px;background:#fff3f7;color:#e0315f;padding:0 14px}
+.fab{position:fixed;right:16px;bottom:16px;z-index:25;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+#respira{position:fixed;inset:0;z-index:40;background:rgba(14,11,13,.94);display:grid;place-items:center;text-align:center;padding:20px}
+#respira[hidden]{display:none}
+.circulo{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,#ffd3e3,#ff7fae 60%,#e0315f);margin:40px auto;transition:transform 4s ease-in-out;box-shadow:0 0 60px #ff7fae88}
+#resp-txt{font-family:"Cormorant Garamond",serif;font-size:40px;color:var(--rosa)}
+#resp-sub{color:var(--suave);margin-bottom:20px}
+</style>
+<section id="calma">
+  <div class="w">
+    <h2>Rincón de calma</h2>
+    <p class="lead">Para cuando algo nos molesta: primero descargar aquí, después hablar. La rabia va a la página; al otro le llega la versión tranquila.</p>
+    <div class="c-grid">
+      <div class="c-card c-ancho">
+        <h3>¿Qué tan fuerte está?</h3>
+        <div class="termo" id="termo"></div>
+        <div class="sug" id="termo-sug">Toca un número del 1 al 10.</div>
+        <div class="termos-ambos" id="termos-ambos"></div>
+        <div class="acciones"><button type="button" id="abrir-respira">Respirar un minuto</button><button type="button" class="sec" id="termo-cero">Ya estoy bien</button></div>
+      </div>
+      <div class="c-card c-ancho">
+        <h3>Traductor de enojo</h3>
+        <p>Lo que escribas en la descarga no se guarda ni lo ve nadie. Solo se envía el mensaje final, si quieres.</p>
+        <div class="paso">1 · DESCARGA, SIN FILTRO</div>
+        <textarea id="t-descarga" placeholder="Escribe todo lo que sientes, como salga."></textarea>
+        <div class="paso">2 · LO QUE HAY DEBAJO</div>
+        <div class="chips" id="t-siento"></div>
+        <div class="paso">3 · QUÉ PASÓ Y QUÉ NECESITO</div>
+        <input id="t-cuando" maxlength="140" placeholder="Cuando… (qué pasó, en pocas palabras)">
+        <div class="chips" id="t-necesito"></div>
+        <input id="t-necesito-otro" maxlength="140" placeholder="Otra cosa que necesito (opcional)">
+        <div class="paso">MENSAJE QUE LE LLEGA AL OTRO</div>
+        <div class="preview" id="t-preview">Elige lo que sientes y lo que necesitas.</div>
+        <div class="acciones"><button type="button" id="t-enviar">Enviarlo con calma</button><button type="button" class="sec" id="t-limpiar">Borrar todo</button></div>
+      </div>
+      <div class="c-card">
+        <h3>El quemador</h3>
+        <p>Escribe lo que quieras y quémalo. No se guarda en ninguna parte.</p>
+        <div class="cajaq"><textarea id="quema" placeholder="Lo que me tiene así es…"></textarea></div>
+        <button type="button" id="quemar">Quemar</button>
+      </div>
+      <div class="c-card">
+        <h3>Romper platos</h3>
+        <p>Toca el plato hasta romperlo. Los que quieras.</p>
+        <div class="plato-zona" id="plato" role="button" tabindex="0" aria-label="Golpear el plato"></div>
+        <p id="plato-cuenta">0 platos rotos hoy.</p>
+      </div>
+      <div class="c-card">
+        <h3>Necesito 20 minutos</h3>
+        <p>Si sientes que vas a explotar, tócalo. Al otro le aparece un aviso amable y una cuenta regresiva.</p>
+        <button type="button" class="btn-pausa" id="pedir-pausa">Necesito 20 minutos</button>
+      </div>
+      <div class="c-card">
+        <h3>Mensajes con calma</h3>
+        <div class="mens" id="mensajes"></div>
+      </div>
+      <div class="c-card c-ancho">
+        <h3>Mis patrones</h3>
+        <p>Solo se guarda el detonante y la intensidad, nunca lo que escribiste. Últimos 30 días de quien está escribiendo.</p>
+        <div class="paso">¿QUÉ LO DETONÓ ESTA VEZ? (OPCIONAL, SE GUARDA AL ENVIAR, QUEMAR O ROMPER)</div>
+        <div class="chips" id="detonantes"></div>
+        <div class="pat" id="patrones"></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -292,6 +400,55 @@ nav.scroll a:hover{border-color:var(--rosa);color:var(--rosa)}
       <li><b>Polvo en las hojas</b>Cada tanto se le juntan manchitas: tócalas para limpiarla.</li>
       <li><b>No la ahogues</b>Si ya está regada y le das más agua, se queja. Hay que conocerla.</li>
     </ul>
+  </div>
+</section>
+
+<style>
+#cocina{background:var(--rosa);color:var(--osc)}
+.k-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px;align-items:start}
+@media(max-width:860px){.k-grid{grid-template-columns:minmax(0,1fr)}}
+.k-tarea{display:flex;align-items:center;gap:14px;background:#fff3f7;border-radius:18px;padding:16px;margin-bottom:12px}
+.k-tarea b{font-family:"Cormorant Garamond",serif;font-size:24px;display:block}
+.k-tarea span{font-size:14px;color:#7a4a5e}
+.k-tarea button{margin-left:auto;flex:none}
+.k-tarea.ok{background:var(--osc);color:var(--rosa)}.k-tarea.ok span{color:var(--suave)}
+.k-tarea.ok button{background:var(--rosa);color:var(--osc)}
+.rachas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0 16px}
+.racha{background:#fff3f7;border-radius:18px;padding:14px}
+.racha b{display:block;font-family:"Cormorant Garamond",serif;font-size:46px;line-height:1}
+.racha span{font-size:13px;color:#7a4a5e}
+.cal-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.cal-h b{font-family:"Cormorant Garamond",serif;font-size:26px}
+.cal-h button{min-height:38px;padding:0 14px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr)) 64px;gap:5px}
+.cal div{background:#fff3f7;border-radius:10px;min-height:44px;padding:4px 6px;font-size:13px;position:relative}
+.cal .dn{background:transparent;min-height:auto;text-align:center;font-weight:700;font-size:12px}
+.cal .vacio{background:transparent}
+.cal .hecho{background:var(--osc);color:var(--rosa)}
+.cal .hoy{outline:2px solid var(--osc)}
+.cal .sello{position:absolute;right:5px;bottom:3px;color:#e0315f;font-size:14px}
+.cal .hecho .sello{color:var(--rosa)}
+.cal .sem{font-size:11px;text-align:center;display:grid;place-items:center;background:transparent;border:1px dashed #e58fb0}
+.cal .sem.ok{background:#e0315f;color:#fff;border:0}
+.leyenda{font-size:13px;color:#5a3445;margin-top:8px}
+</style>
+<section id="cocina">
+  <div class="w">
+    <h2>La cocina del Oso</h2>
+    <p class="lead">El Oso está aprendiendo a ser más limpio, por los dos. La loza todos los días y la cocina a fondo una vez por semana como mínimo. La Koala puede dejar su sello cuando lo note.</p>
+    <div class="k-grid">
+      <div>
+        <div class="k-tarea" id="k-loza"></div>
+        <div class="k-tarea" id="k-semana"></div>
+        <div class="rachas" id="k-rachas"></div>
+        <div class="acciones" id="k-sello-zona"></div>
+      </div>
+      <div>
+        <div class="cal-h"><button type="button" class="sec" id="k-prev" aria-label="Mes anterior">Anterior</button><b id="k-mes"></b><button type="button" class="sec" id="k-next" aria-label="Mes siguiente">Siguiente</button></div>
+        <div class="cal" id="k-cal"></div>
+        <p class="leyenda">Día oscuro: loza lista. Corazón: sello Koala. Columna derecha: cocina a fondo esa semana.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -457,6 +614,8 @@ footer.pie{padding:40px 0;text-align:center;color:var(--suave);font-size:14px;bo
 </section>
 <footer class="pie">Hecho para el Oso y la Koala · solo ustedes dos</footer>
 
+<button type="button" class="fab" id="fab-calma">Respirar</button>
+<div id="respira" hidden role="dialog" aria-label="Respirar un minuto"><div><div id="resp-txt">Inhala</div><div class="circulo" id="resp-c"></div><div id="resp-sub"></div><button type="button" class="sec" id="resp-cerrar">Cerrar</button></div></div>
 <script>window.CUEVA={url:"https://mvoiyzchyhshtnyyrtek.supabase.co",key:"sb_publishable_SfTGaejHBJnfSGOabkLwoQ_EHJ55Q7u"};</script>
 <script>
 {
@@ -473,7 +632,7 @@ const ESTADOS={abierta:'Abierta',hablando:'Conversando',resuelta:'Resuelta'};
 const ANIMOS=['Bien, contento/a','Sensible','Molesto/a','Necesito espacio','Necesito un abrazo','Cansado/a'];
 let yo=null;try{yo=localStorage.getItem('cueva-yo')}catch(e){}
 let db=null,filtro='todas',animoSel=null;
-const S={peleas:[],buenas:[],acuerdos:[],fechas:[],animo:{},config:{},reglas:[]};
+const S={peleas:[],buenas:[],acuerdos:[],fechas:[],animo:{},config:{},reglas:[],calma:{},cocina:{},mensajes:[],calmalog:[]};
 
 const aviso=t=>{$('#estado').textContent=t};
 function pintarYo(){
@@ -690,6 +849,138 @@ $('#pl-renombrar').addEventListener('click',()=>{$('#pl-renom').hidden=!$('#pl-r
 $('#pl-nom-ok').addEventListener('click',()=>{const t=$('#pl-nom-in').value.trim();if(!t)return;$('#pl-renom').hidden=true;plAccion('nombre',t)});
 setInterval(rPlanta,60000);
 
+/* ---- rincón de calma ---- */
+const g=(f,m)=>yo==='oso'?m:f;
+const SIENTO=[['cansada','cansado'],['ignorada','ignorado'],['sola','solo'],['sin ayuda','sin ayuda'],['abrumada','abrumado'],['herida','herido'],['triste','triste'],['con hambre','con hambre'],['desordenada por dentro','desordenado por dentro'],['poco importante','poco importante']];
+const NECESITO=['un abrazo','que me escuches sin defenderte','un rato de espacio','ayuda con la casa','que me pidas perdón','hablarlo más tarde, con calma'];
+const DETON=['Cansancio','Hambre','Desorden','Me sentí ignorada/o','Palabras que dolieron','Un recuerdo','Trabajo o estrés','Otra cosa'];
+const SUG=['','Está manejable: díselo tranquila/o ahora, con el traductor si quieres.','Está manejable: díselo tranquila/o ahora, con el traductor si quieres.','Está manejable: díselo tranquila/o ahora, con el traductor si quieres.','Primero un minuto respirando. Después usa el traductor.','Primero un minuto respirando. Después usa el traductor.','Primero un minuto respirando. Después usa el traductor.','Usa la palabra de pausa o el botón de 20 minutos. Quema o rompe platos, y vuelve cuando bajes.','Usa la palabra de pausa o el botón de 20 minutos. Quema o rompe platos, y vuelve cuando bajes.','Usa la palabra de pausa o el botón de 20 minutos. Quema o rompe platos, y vuelve cuando bajes.','Usa la palabra de pausa o el botón de 20 minutos. Quema o rompe platos, y vuelve cuando bajes.'];
+let tSiento=new Set(),tNec=new Set(),deton='',platos=0,grietas=0;
+try{const p=JSON.parse(localStorage.getItem('cueva-platos')||'{}');if(p.d===iso(new Date()))platos=p.n||0}catch(e){}
+const CA=()=>S.calma||{};
+function nivelDe(q){const t=CA()['termo-'+q];return t&&hrs(t.ts)<12?t.nivel:0}
+function rCalma(){
+  const mio=yo?nivelDe(yo):0;
+  $('#termo').innerHTML=[1,2,3,4,5,6,7,8,9,10].map(n=>`<button type="button" data-n="${n}" class="${n<=mio?'on':''}" aria-label="Nivel ${n}">${n}</button>`).join('');
+  $('#termo-sug').textContent=mio?SUG[mio].replace(/tranquila\/o/,g('tranquila','tranquilo')):'Toca un número del 1 al 10.';
+  $('#termos-ambos').innerHTML=['oso','koala'].map(q=>{const n=nivelDe(q);return `<span>${q==='oso'?'El Oso':'La Koala'}: <b>${n?n+' de 10':(q==='oso'?'tranquilo':'tranquila')}</b></span>`}).join('');
+  $('#t-siento').innerHTML=SIENTO.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="${tSiento.has(i)}">${esc(g(p[0],p[1]))}</button>`).join('');
+  $('#t-necesito').innerHTML=NECESITO.map((t,i)=>`<button type="button" data-i="${i}" aria-pressed="${tNec.has(i)}">${esc(t)}</button>`).join('');
+  $('#detonantes').innerHTML=DETON.map(t=>`<button type="button" data-d="${esc(t)}" aria-pressed="${deton===t}">${esc(t.replace('ignorada/o','ignorad'+g('a','o')))}</button>`).join('');
+  tPreview();rMensajes();rPatrones();rPlato();rPausaBanner();
+}
+function lista(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a[a.length-1]}
+function tTexto(){
+  const s=[...tSiento].map(i=>g(SIENTO[i][0],SIENTO[i][1])),n=[...tNec].map(i=>NECESITO[i]);const o=$('#t-necesito-otro').value.trim();if(o)n.push(o);
+  const c=$('#t-cuando').value.trim().replace(/^cuando\s+/i,'');
+  if(!s.length&&!n.length)return'';
+  let t='';if(s.length)t+=`Me sentí ${lista(s)}${c?` cuando ${c}`:''}.`;else if(c)t+=`Me pasó algo cuando ${c}.`;
+  if(n.length)t+=` Necesito ${lista(n)}.`;return t.trim();
+}
+function tPreview(){$('#t-preview').textContent=tTexto()||'Elige lo que sientes y lo que necesitas.'}
+function logCalma(herr){if(!db||!yo)return;const id=uid();const n=nivelDe(yo);
+  escribir('calmalog/'+id,{id,de:yo,herramienta:herr,detonante:deton,intensidad:n,fecha:iso(new Date()),creado:Date.now()}).catch(()=>{});deton=''}
+$('#termo').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b||!listo())return;const n=+b.dataset.n;
+  S.calma={...CA(),['termo-'+yo]:{nivel:n,ts:Date.now()}};rCalma();escribir('calma/termo-'+yo,{nivel:n,ts:Date.now(),de:yo}).catch(err)});
+$('#termo-cero').addEventListener('click',()=>{if(!listo())return;S.calma={...CA(),['termo-'+yo]:{nivel:0,ts:Date.now()}};rCalma();escribir('calma/termo-'+yo,{nivel:0,ts:Date.now(),de:yo}).catch(err)});
+$('#t-siento').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;tSiento.has(i)?tSiento.delete(i):tSiento.add(i);b.setAttribute('aria-pressed',tSiento.has(i));tPreview()});
+$('#t-necesito').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;tNec.has(i)?tNec.delete(i):tNec.add(i);b.setAttribute('aria-pressed',tNec.has(i));tPreview()});
+$('#t-cuando').addEventListener('input',tPreview);$('#t-necesito-otro').addEventListener('input',tPreview);
+$('#detonantes').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;deton=deton===b.dataset.d?'':b.dataset.d;$('#detonantes').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.d===deton))});
+function tReset(){$('#t-descarga').value='';$('#t-cuando').value='';$('#t-necesito-otro').value='';tSiento.clear();tNec.clear();rCalma()}
+$('#t-limpiar').addEventListener('click',tReset);
+$('#t-enviar').addEventListener('click',async()=>{if(!listo())return;const t=tTexto();if(!t){aviso('Elige al menos lo que sientes o lo que necesitas.');return}
+  const id=uid();try{await escribir('mensajes/'+id,{id,de:yo,texto:t,leido:false,creado:Date.now()});logCalma('traductor');tReset();aviso('');decirCalma('Enviado. Bien hecho por pasar por aquí primero.')}catch(e){err(e)}});
+function decirCalma(t){const s=$('#termo-sug');s.textContent=t;setTimeout(rCalma,5000)}
+function rMensajes(){
+  const L=[...(S.mensajes||[])].sort((a,b)=>(b.creado||0)-(a.creado||0)).slice(0,8);
+  $('#mensajes').innerHTML=L.length?L.map(m=>`<div class="men" data-id="${esc(m.id)}"><p>${esc(m.texto)}</p><small><span>${m.de==='oso'?'Del Oso':'De la Koala'} · ${esc(hace(m.creado))}${m.leido?' · leído':''}</span>${yo&&m.de!==yo&&!m.leido?'<button type="button" data-leer="1">Lo leí, gracias</button>':''}${m.de===yo?'<button type="button" class="del">Borrar</button>':''}</small></div>`).join(''):'<p class="vacio">Aquí llegan los mensajes del traductor.</p>';
+}
+$('#mensajes').addEventListener('click',e=>{const c=e.target.closest('[data-id]');if(!c||!listo())return;const id=c.dataset.id;
+  if(e.target.closest('[data-leer]'))db.doc('mensajes/'+id).update({leido:true}).catch(err);
+  else if(e.target.closest('.del'))borrarBtn(e.target.closest('.del'),()=>db.doc('mensajes/'+id).delete().catch(err))});
+/* quemador */
+$('#quemar').addEventListener('click',()=>{const q=$('#quema');if(!q.value.trim())return;
+  const box=q.parentElement;for(let i=0;i<14;i++){const s=document.createElement('span');s.className='chispa';s.style.left=(5+Math.random()*90)+'%';s.style.animationDelay=(Math.random()*.6)+'s';box.appendChild(s);setTimeout(()=>s.remove(),2200)}
+  q.classList.add('ardiendo');setTimeout(()=>{q.value='';q.classList.remove('ardiendo');q.placeholder='Se fue. ¿Otra?'},1700);logCalma('quemador')});
+/* platos */
+function rPlato(){
+  const lines=[];for(let i=0;i<grietas;i++){const a=(i*67+23)%360*Math.PI/180;lines.push(`<path d="M100 100L${100+80*Math.cos(a)} ${100+80*Math.sin(a)}" stroke="#7a4a5e" stroke-width="2"/>`)}
+  $('#plato').innerHTML=`<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="#fff3f7" stroke="#e58fb0" stroke-width="4"/><circle cx="100" cy="100" r="58" fill="none" stroke="#ffd3e3" stroke-width="6"/><circle cx="100" cy="100" r="22" fill="none" stroke="#ff7fae" stroke-width="2" stroke-dasharray="4 6"/>${lines.join('')}</svg>`;
+  $('#plato-cuenta').textContent=`${platos} ${platos===1?'plato roto':'platos rotos'} hoy.`;
+}
+function golpe(){grietas++;if(grietas<6){rPlato();return}
+  grietas=0;platos++;try{localStorage.setItem('cueva-platos',JSON.stringify({d:iso(new Date()),n:platos}))}catch(e){}
+  const z=$('#plato');z.innerHTML='<svg viewBox="0 0 200 200">'+Array.from({length:9},(_,i)=>{const a=i*40*Math.PI/180;return `<path class="trozo" style="--x:${Math.round(Math.cos(a)*120)}px;--y:${Math.round(Math.sin(a)*120)}px;--r:${i*47}deg;transform-origin:100px 100px" d="M100 100L${100+88*Math.cos(a)} ${100+88*Math.sin(a)}A88 88 0 0 1 ${100+88*Math.cos(a+.7)} ${100+88*Math.sin(a+.7)}Z" fill="#fff3f7" stroke="#e58fb0" stroke-width="3"/>`}).join('')+'</svg>';
+  if(platos%3===1)logCalma('platos');
+  setTimeout(()=>{rPlato();$('#plato-cuenta').textContent+=platos>=3?' ¿Mejor? Respira una vez más.':''},750)}
+$('#plato').addEventListener('click',golpe);$('#plato').addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();golpe()}});
+/* pausa 20 min */
+$('#pedir-pausa').addEventListener('click',()=>{if(!listo())return;const v={de:yo,hasta:Date.now()+20*6e4};S.calma={...CA(),pausa:v};rPausaBanner();escribir('calma/pausa',v).catch(err);logCalma('pausa')});
+function rPausaBanner(){const p=CA().pausa,b=$('#pausa-banner');
+  if(!p||p.hasta<Date.now()){b.hidden=true;return}
+  const s=Math.max(0,Math.round((p.hasta-Date.now())/1e3)),mm=Math.floor(s/60),ss=String(s%60).padStart(2,'0');
+  const quien=p.de==='oso'?'El Oso':'La Koala';
+  b.hidden=false;b.innerHTML=`<span>${yo===p.de?`Te estás dando 20 minutos. Respira. Quedan ${mm}:${ss}`:`${quien} necesita 20 minutos. No es contra ti, vuelve pronto. Quedan ${mm}:${ss}`}</span>${yo===p.de?'<button type="button" id="fin-pausa">Ya estoy mejor</button>':''}`}
+document.addEventListener('click',e=>{if(e.target.id==='fin-pausa'&&listo()){const v={...CA().pausa,hasta:0};S.calma={...CA(),pausa:v};rPausaBanner();escribir('calma/pausa',v).catch(err)}});
+setInterval(rPausaBanner,1000);
+/* patrones */
+function rPatrones(){
+  if(!yo){$('#patrones').innerHTML='<p class="vacio">Elige quién eres arriba para ver tus patrones.</p>';return}
+  const L=(S.calmalog||[]).filter(x=>x.de===yo&&hrs(x.creado)<720);
+  if(!L.length){$('#patrones').innerHTML='<p class="vacio">Todavía no hay registros este mes.</p>';return}
+  const c={};L.forEach(x=>{const k=x.detonante||'Sin marcar';c[k]=(c[k]||0)+1});const max=Math.max(...Object.values(c));
+  const nivs=L.filter(x=>x.intensidad>0).map(x=>x.intensidad),prom=nivs.length?(nivs.reduce((a,b)=>a+b,0)/nivs.length).toFixed(1):'–';
+  $('#patrones').innerHTML=`<p>${L.length} ${L.length===1?'vez':'veces'} en 30 días · intensidad promedio ${prom}</p>`+Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="pat-f"><span>${esc(k)}</span><div><i style="width:${v/max*100}%"></i></div><span>${v}</span></div>`).join('');
+}
+/* respirar */
+let respT=null;
+function respirar(){const r=$('#respira'),c=$('#resp-c');r.hidden=false;let t=0;clearInterval(respT);
+  const fases=[['Inhala',4,'scale(1.9)'],['Sostén',4,'scale(1.9)'],['Exhala',6,'scale(1)']];let f=-1,left=0,ciclos=0;
+  const paso=()=>{if(left<=0){f=(f+1)%3;if(f===0)ciclos++;if(ciclos>4){cerrarResp();$('#termo-sug').textContent='Bien hecho. ¿Cómo está el número ahora?';return}left=fases[f][1];c.style.transitionDuration=fases[f][1]+'s';c.style.transform=fases[f][2];$('#resp-txt').textContent=fases[f][0]}
+    $('#resp-sub').textContent=`${left}`;left--};
+  paso();respT=setInterval(paso,1000)}
+function cerrarResp(){clearInterval(respT);$('#respira').hidden=true;$('#resp-c').style.transform='scale(1)'}
+$('#abrir-respira').addEventListener('click',respirar);$('#fab-calma').addEventListener('click',respirar);$('#resp-cerrar').addEventListener('click',cerrarResp);
+/* ---- cocina del oso ---- */
+let kMes=new Date();kMes.setDate(1);
+const KO=()=>S.cocina||{};
+const lunes=d=>{const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return iso(x)};
+function kRachas(){const k=KO(),lz=k.loza||{},sm=k.semana||{};
+  let d=hoyD();if(!lz[iso(d)])d.setDate(d.getDate()-1);let rd=0;while(lz[iso(d)]){rd++;d.setDate(d.getDate()-1)}
+  let w=hoyD();if(!sm[lunes(w)])w.setDate(w.getDate()-7);let rw=0;while(sm[lunes(w)]){rw++;w.setDate(w.getDate()-7)}
+  return[rd,rw]}
+function rCocina(){
+  const k=KO(),hoy=iso(new Date()),lz=k.loza||{},sm=k.semana||{},se=k.sellos||{};
+  const lh=lz[hoy],sh=sm[lunes(new Date())];
+  $('#k-loza').className='k-tarea'+(lh?' ok':'');
+  $('#k-loza').innerHTML=`<div><b>Loza de hoy</b><span>${lh?'Lista. La cocina respira.':'Lavar, secar y guardar antes de dormir.'}</span></div><button type="button" data-k="loza">${lh?'Desmarcar':'La lavé'}</button>`;
+  $('#k-semana').className='k-tarea'+(sh?' ok':'');
+  $('#k-semana').innerHTML=`<div><b>Cocina a fondo esta semana</b><span>${sh?`Hecha el ${esc(fmt(sh.fecha))}.`:'Mesón, cocina, refrigerador por fuera, piso y basura.'}</span></div><button type="button" data-k="semana">${sh?'Desmarcar':'La limpié'}</button>`;
+  const[rd,rw]=kRachas();
+  $('#k-rachas').innerHTML=`<div class="racha"><b>${rd}</b><span>${rd===1?'día seguido':'días seguidos'} con la loza lista</span></div><div class="racha"><b>${rw}</b><span>${rw===1?'semana seguida':'semanas seguidas'} con la cocina a fondo</span></div>`;
+  $('#k-sello-zona').innerHTML=yo==='koala'&&lh?(se[hoy]?'<p class="pl-info">Ya dejaste tu sello hoy.</p>':'<button type="button" data-k="sello">Dar sello Koala de hoy</button>'):yo==='oso'&&se[hoy]?'<p class="pl-info">La Koala te dejó su sello hoy.</p>':'';
+  const y=kMes.getFullYear(),m=kMes.getMonth(),n=new Date(y,m+1,0).getDate(),off=(new Date(y,m,1).getDay()+6)%7;
+  $('#k-mes').textContent=kMes.toLocaleDateString('es-CL',{month:'long',year:'numeric'});
+  let c=['L','M','M','J','V','S','D','Sem'].map(t=>`<div class="dn">${t}</div>`).join('');
+  const celdas=[];for(let i=0;i<off;i++)celdas.push('<div class="vacio"></div>');
+  for(let d=1;d<=n;d++){const s=iso(new Date(y,m,d));celdas.push(`<div class="${lz[s]?'hecho':''}${s===hoy?' hoy':''}">${d}${se[s]?'<span class="sello" aria-label="sello koala">♥</span>':''}</div>`)}
+  while(celdas.length%7)celdas.push('<div class="vacio"></div>');
+  for(let i=0;i<celdas.length;i+=7){const first=Math.max(1,i-off+1);const lu=lunes(new Date(y,m,first));c+=celdas.slice(i,i+7).join('')+`<div class="sem${sm[lu]?' ok':''}">${sm[lu]?'Cocina lista':'—'}</div>`}
+  $('#k-cal').innerHTML=c;
+}
+async function kAccion(t){if(!listo())return;const k={...KO()},hoy=iso(new Date());
+  k.loza={...(k.loza||{})};k.semana={...(k.semana||{})};k.sellos={...(k.sellos||{})};let premio=false;
+  if(t==='loza'){if(k.loza[hoy])delete k.loza[hoy];else{k.loza[hoy]=true;premio=true}}
+  if(t==='semana'){const l=lunes(new Date());if(k.semana[l])delete k.semana[l];else{k.semana[l]={fecha:hoy,por:yo};premio=true}}
+  if(t==='sello')k.sellos[hoy]=true;
+  for(const key of['loza','sellos'])for(const d of Object.keys(k[key]))if(hrs(parse(d).getTime())>24*200)delete k[key][d];
+  S.cocina=k;rCocina();
+  try{await escribir('cocina/estado',k);if(premio){const p={...PL()};p.puntos=(p.puntos||0)+2;p.creada=p.creada||Date.now();p.polvoDesde=p.polvoDesde||Date.now();await escribir('planta/estado',p)}}catch(e){err(e)}}
+$('#cocina').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)kAccion(b.dataset.k)});
+$('#k-prev').addEventListener('click',()=>{kMes.setMonth(kMes.getMonth()-1);rCocina()});
+$('#k-next').addEventListener('click',()=>{kMes.setMonth(kMes.getMonth()+1);rCocina()});
+
 /* reglas propias */
 function rReglas(){const L=[...S.reglas].sort((a,b)=>(a.creado||0)-(b.creado||0));
   $('#reglas-extra').innerHTML=L.map(r=>`<li data-id="${esc(r.id)}"><b>${esc(r.titulo)}</b>${esc(r.detalle||'')}<small>Propuesta por ${esc(NOM[r.autor]||'')} · ${esc(fmt(r.fecha))}</small><button type="button" class="del">Quitar</button></li>`).join('')}
@@ -699,7 +990,7 @@ $('#reglas-extra').addEventListener('click',e=>{const b=e.target.closest('.del')
 /* navidad */
 function rNavidad(){const h=hoyD();let n=new Date(h.getFullYear(),11,25);if(h>n)n=new Date(h.getFullYear()+1,11,25);const d=Math.round((n-h)/864e5);
   $('#navidad').textContent=d===0?'¡Feliz Navidad, Oso y Koala!':d===1?'¡Mañana es Navidad!':d>330?'¡Feliz Navidad y lindo año nuevo!':`Faltan ${d} días para Navidad`}
-function todo(){rAnimo();rPeleas();rBuenas();rAcuerdos();rFechas();rConfig();rPlanta();rReglas();rNavidad()}
+function todo(){rAnimo();rPeleas();rBuenas();rAcuerdos();rFechas();rConfig();rPlanta();rReglas();rNavidad();rCalma();rCocina()}
 pintarYo();todo();
 
 /* ---- conexión con Supabase ---- */
@@ -716,12 +1007,12 @@ async function cargar(){
   const filas=await rpc('cueva_listar',{c:clave});
   const f=JSON.stringify(filas);if(f===firma)return;firma=f;
   for(const k in CACHE)delete CACHE[k];
-  S.peleas=[];S.buenas=[];S.acuerdos=[];S.fechas=[];S.animo={};S.config={};S.planta={};S.reglas=[];
+  S.peleas=[];S.buenas=[];S.acuerdos=[];S.fechas=[];S.animo={};S.config={};S.planta={};S.reglas=[];S.calma={};S.cocina={};S.mensajes=[];S.calmalog=[];
   for(const r of filas||[]){CACHE[r.id]=r.data;const[col,id]=r.id.split('/');
-    if(col in R){S[col].push({...r.data,id})}else if(col==='animo'){S.animo[r.data.quien||id]=r.data}else if(r.id==='config/cueva'){S.config={...r.data}}else if(r.id==='planta/estado'){S.planta={...r.data}}}
+    if(col in R){S[col].push({...r.data,id})}else if(col==='animo'){S.animo[r.data.quien||id]=r.data}else if(r.id==='config/cueva'){S.config={...r.data}}else if(r.id==='planta/estado'){S.planta={...r.data}}else if(col==='calma'){S.calma[id]=r.data}else if(r.id==='cocina/estado'){S.cocina={...r.data}}}
   todo();
 }
-const R={peleas:1,buenas:1,acuerdos:1,fechas:1,reglas:1};
+const R={peleas:1,buenas:1,acuerdos:1,fechas:1,reglas:1,mensajes:1,calmalog:1};
 const escribir=(p,d)=>rpc('cueva_guardar',{c:clave,p_id:p,p_col:p.split('/')[0],p_data:d}).then(cargar);
 const dbShim={doc:p=>({set:d=>escribir(p,d),update:d=>escribir(p,{...(CACHE[p]||{}),...d}),delete:()=>rpc('cueva_borrar',{c:clave,p_id:p}).then(cargar)})};
 async function entrar(){
